@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  # 세션 (인증)
+  get 'login', to: 'sessions#new'
+  post 'login', to: 'sessions#create'
+  delete 'logout', to: 'sessions#destroy'
+
   # 업로드
   resources :uploads, only: [:new, :create]
 

@@ -49,9 +49,22 @@ docker compose exec web rails test
 docker compose exec web rails cleanup:expired_uploads
 ```
 
+## 환경변수
+
+### ALLOWED_EMAILS (선택)
+
+화이트리스트에 등록된 이메일만 로그인 허용:
+
+```bash
+# .env 파일 또는 환경변수
+ALLOWED_EMAILS=user1@example.com,user2@example.com,admin@example.com
+```
+
+설정하지 않으면 모든 이메일 허용.
+
 ## 배포
 
-1. 환경변수 설정
+1. 환경변수 설정 (ALLOWED_EMAILS)
 2. `docker compose up -d`
 3. `docker compose exec web rails db:migrate`
 4. cron 설정 (자동 삭제)

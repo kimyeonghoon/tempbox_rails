@@ -1,4 +1,6 @@
 class UploadsController < ApplicationController
+  before_action :require_login
+
   # 업로드 폼
   def new
     @upload = Upload.new

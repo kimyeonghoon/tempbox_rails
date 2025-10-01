@@ -1,10 +1,21 @@
 require "test_helper"
 
 class UploadsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    # 테스트를 위해 로그인 세션 설정
+    post login_url, params: { email: 'test@example.com' }
+  end
+
   test "should get new" do
     get new_upload_url
     assert_response :success
     assert_select "h1", "파일 업로드"
+  end
+
+  test "should redirect to login when not logged in" do
+    delete logout_url
+    get new_upload_url
+    assert_redirected_to login_path
   end
 
   test "should create upload with valid files" do
