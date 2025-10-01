@@ -1,0 +1,38 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold mb-6">파일 다운로드</h1>
+
+  <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <div class="mb-4">
+      <p class="text-sm text-gray-600">다운로드 ID</p>
+      <p class="text-2xl font-mono font-bold"><%= @upload.download_id %></p>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-600">파일 개수</p>
+      <p class="text-lg"><%= @upload.file_count %>개</p>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-600">전체 용량</p>
+      <p class="text-lg"><%= number_to_human_size(@upload.total_size) %></p>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-600">만료 시간</p>
+      <p class="text-lg"><%= @upload.expires_at.strftime('%Y-%m-%d %H:%M:%S') %></p>
+      <p class="text-sm text-gray-500">남은 시간: <%= distance_of_time_in_words(@upload.time_remaining.seconds) %></p>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-600 mb-2">파일 목록</p>
+      <ul class="list-disc list-inside">
+        <% @upload.files.each do |file| %>
+          <li class="text-sm"><%= file.filename %> (<%= number_to_human_size(file.byte_size) %>)</li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+
+  <%= link_to "ZIP 다운로드", download_file_path(@upload.download_id),
+      class: "bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 inline-block text-center" %>
+</div>
