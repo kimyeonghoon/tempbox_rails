@@ -2,6 +2,8 @@ Rails.application.routes.draw do
   # 세션 (인증)
   get 'login', to: 'sessions#new'
   post 'login', to: 'sessions#create'
+  get 'verify', to: 'sessions#verify'
+  post 'authenticate', to: 'sessions#authenticate'
   delete 'logout', to: 'sessions#destroy'
 
   # 업로드

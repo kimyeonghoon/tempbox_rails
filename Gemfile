@@ -47,6 +47,9 @@ gem "bootsnap", require: false
 # ZIP 압축
 gem "rubyzip"
 
+# Telegram Bot API
+gem "telegram-bot-ruby"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ]

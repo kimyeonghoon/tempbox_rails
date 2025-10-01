@@ -2,8 +2,17 @@ require "test_helper"
 
 class UploadsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    # 테스트를 위해 로그인 세션 설정
-    post login_url, params: { email: 'test@example.com' }
+    # 테스트를 위해 로그인 상태 만들기
+    ENV['ALLOWED_EMAILS'] = 'test@example.com'
+    ENV['TELEGRAM_BOT_TOKEN'] = 'fake_token'
+    ENV['TELEGRAM_CHAT_ID'] = 'fake_chat_id'
+
+    # Telegram stub을 사용하여 인증 프로세스 완료
+    TelegramService.stub(:send_auth_code, true) do
+      post login_url, params: { email: 'test@example.com' }
+      auth_code = session[:auth_code]
+      post authenticate_url, params: { code: auth_code }
+    end
   end
 
   test "should get new" do
