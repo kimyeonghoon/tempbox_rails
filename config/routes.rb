@@ -1,10 +1,13 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  # 업로드
+  resources :uploads, only: [:new, :create]
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # 다운로드 (3단계에서 구현 예정)
+  get '/:download_id', to: 'downloads#show', as: :download
+
+  # 루트 경로
+  root "uploads#new"
+
+  # 헬스체크
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end

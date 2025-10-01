@@ -3,7 +3,7 @@ require "test_helper"
 class UploadTest < ActiveSupport::TestCase
   test "5자리 download_id 자동 생성" do
     upload = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
@@ -15,13 +15,13 @@ class UploadTest < ActiveSupport::TestCase
 
   test "download_id 중복 방지" do
     upload1 = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
 
     upload2 = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
@@ -53,13 +53,14 @@ class UploadTest < ActiveSupport::TestCase
 
   test "만료 여부 확인" do
     expired_upload = Upload.create!(
-      expires_at: 1.hour.ago,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
+    expired_upload.update_column(:expires_at, 1.hour.ago)
 
     active_upload = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
@@ -70,13 +71,14 @@ class UploadTest < ActiveSupport::TestCase
 
   test "expired scope" do
     expired_upload = Upload.create!(
-      expires_at: 1.hour.ago,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
+    expired_upload.update_column(:expires_at, 1.hour.ago)
 
     active_upload = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
@@ -87,7 +89,7 @@ class UploadTest < ActiveSupport::TestCase
 
   test "남은 시간 계산" do
     upload = Upload.create!(
-      expires_at: 1.hour.from_now,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
@@ -98,10 +100,11 @@ class UploadTest < ActiveSupport::TestCase
 
   test "만료된 파일은 남은 시간 0" do
     upload = Upload.create!(
-      expires_at: 1.hour.ago,
+      expires_in: 1,
       file_count: 1,
       total_size: 1.megabyte
     )
+    upload.update_column(:expires_at, 1.hour.ago)
 
     assert_equal 0, upload.time_remaining
   end
