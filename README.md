@@ -1,24 +1,57 @@
-# README
+# TempBox Rails
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+임시 파일 공유 서비스
 
-Things you may want to cover:
+## Ruby 버전
 
-* Ruby version
+- Ruby 3.2.9
+- Rails 7.1.0
 
-* System dependencies
+## 시스템 의존성
 
-* Configuration
+- PostgreSQL
+- Docker & Docker Compose
 
-* Database creation
+## 설정
 
-* Database initialization
+### 개발 환경
 
-* How to run the test suite
+```bash
+# Docker Compose로 실행
+docker compose up
 
-* Services (job queues, cache servers, search engines, etc.)
+# 데이터베이스 생성 및 마이그레이션
+docker compose exec web rails db:create db:migrate
 
-* Deployment instructions
+# 테스트 실행
+docker compose exec web rails test
+```
 
-* ...
+## 주요 기능
+
+- 파일 업로드 (최대 20개, 개별 100MB, 전체 500MB)
+- 보관 기간 선택 (1~24시간)
+- ZIP 압축 다운로드
+- 자동 만료 및 삭제
+
+## 자동 삭제 스케줄러
+
+만료된 파일을 자동으로 삭제하려면 cron을 설정하세요:
+
+```bash
+# crontab -e
+*/10 * * * * cd /path/to/app && RAILS_ENV=production bundle exec rails cleanup:expired_uploads >> log/cleanup.log 2>&1
+```
+
+또는 수동 실행:
+
+```bash
+docker compose exec web rails cleanup:expired_uploads
+```
+
+## 배포
+
+1. 환경변수 설정
+2. `docker compose up -d`
+3. `docker compose exec web rails db:migrate`
+4. cron 설정 (자동 삭제)
