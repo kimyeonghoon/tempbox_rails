@@ -1,0 +1,55 @@
+# Rails 기본
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# 환경변수 및 비밀정보
+.env
+.env.*
+!.env.example
+/config/master.key
+/config/credentials/*.key
+
+# 데이터베이스 설정 (민감정보 포함 시)
+# config/database.yml은 현재 개발용 비밀번호 포함되어 있으므로 주의
+# 프로덕션 배포 시 환경변수로 전환 필요
+
+# 인증 정보
+*.key
+*.pem
+credentials.json
+
+# 데이터베이스
+*.sqlite3
+*.sqlite3-*
+
+# Assets
+/public/packs
+/public/packs-test
+/public/assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+# Node modules
+/node_modules
+/yarn-error.log
+yarn-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 디버깅
+.byebug_history
+
+# 기타
+/vendor/bundle

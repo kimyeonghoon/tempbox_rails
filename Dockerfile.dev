@@ -1,0 +1,26 @@
+FROM ruby:3.2
+
+# 필수 패키지 설치
+RUN apt-get update -qq && apt-get install -y \
+    nodejs \
+    postgresql-client \
+    build-essential \
+    libpq-dev \
+    vim \
+    && rm -rf /var/lib/apt/lists/*
+
+# 작업 디렉토리 설정
+WORKDIR /app
+
+# Gemfile 복사 및 의존성 설치
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# 애플리케이션 코드 복사
+COPY . .
+
+# 포트 노출
+EXPOSE 3000
+
+# 개발 서버 시작
+CMD ["bash", "-c", "rm -f tmp/pids/server.pid && rails db:create && rails db:migrate && rails server -b 0.0.0.0"]
