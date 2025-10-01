@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  download_id: MyString
+  expires_at: 2025-10-01 02:35:28
+  file_count: 1
+  total_size: 
+
+two:
+  download_id: MyString
+  expires_at: 2025-10-01 02:35:28
+  file_count: 1
+  total_size: 
