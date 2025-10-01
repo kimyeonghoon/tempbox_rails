@@ -1,15 +1,55 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>App</title>
+    <title>TempBox - 임시 파일 공유</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <!-- Tailwind CSS CDN (개발용) -->
+    <script src="https://cdn.tailwindcss.com"></script>
   </head>
 
-  <body>
+  <body class="bg-gray-50 min-h-screen">
+    <!-- 네비게이션 바 -->
+    <nav class="bg-white shadow-sm border-b">
+      <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <div>
+          <%= link_to "TempBox", root_path, class: "text-xl font-bold text-blue-600" %>
+        </div>
+        <div>
+          <% if logged_in? %>
+            <span class="text-sm text-gray-600 mr-4"><%= current_user %></span>
+            <%= button_to "로그아웃", logout_path, method: :delete,
+                class: "text-sm text-gray-600 hover:text-gray-900" %>
+          <% else %>
+            <%= link_to "로그인", login_path, class: "text-sm text-blue-600 hover:text-blue-800" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 플래시 메시지 -->
+    <% if flash[:notice] %>
+      <div class="container mx-auto px-4 py-3">
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+          <%= flash[:notice] %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if flash[:alert] %>
+      <div class="container mx-auto px-4 py-3">
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+          <%= flash[:alert] %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- 메인 컨텐츠 -->
     <%= yield %>
   </body>
 </html>

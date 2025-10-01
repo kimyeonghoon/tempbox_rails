@@ -1,38 +1,63 @@
-<div class="container mx-auto px-4 py-8">
-  <h1 class="text-3xl font-bold mb-6">파일 다운로드</h1>
-
-  <div class="bg-white shadow rounded-lg p-6 mb-6">
-    <div class="mb-4">
-      <p class="text-sm text-gray-600">다운로드 ID</p>
-      <p class="text-2xl font-mono font-bold"><%= @upload.download_id %></p>
-    </div>
-
-    <div class="mb-4">
-      <p class="text-sm text-gray-600">파일 개수</p>
-      <p class="text-lg"><%= @upload.file_count %>개</p>
-    </div>
-
-    <div class="mb-4">
-      <p class="text-sm text-gray-600">전체 용량</p>
-      <p class="text-lg"><%= number_to_human_size(@upload.total_size) %></p>
-    </div>
-
-    <div class="mb-4">
-      <p class="text-sm text-gray-600">만료 시간</p>
-      <p class="text-lg"><%= @upload.expires_at.strftime('%Y-%m-%d %H:%M:%S') %></p>
-      <p class="text-sm text-gray-500">남은 시간: <%= distance_of_time_in_words(@upload.time_remaining.seconds) %></p>
-    </div>
-
-    <div class="mb-4">
-      <p class="text-sm text-gray-600 mb-2">파일 목록</p>
-      <ul class="list-disc list-inside">
-        <% @upload.files.each do |file| %>
-          <li class="text-sm"><%= file.filename %> (<%= number_to_human_size(file.byte_size) %>)</li>
-        <% end %>
-      </ul>
-    </div>
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold mb-2">파일 다운로드</h1>
+    <p class="text-gray-600">공유된 파일을 다운로드하세요</p>
   </div>
 
-  <%= link_to "ZIP 다운로드", download_file_path(@upload.download_id),
-      class: "bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 inline-block text-center" %>
+  <div class="bg-white shadow-lg rounded-lg p-8 mb-6">
+    <!-- 다운로드 ID -->
+    <div class="mb-6 text-center bg-gray-50 rounded-lg p-4">
+      <p class="text-sm text-gray-600 mb-1">다운로드 ID</p>
+      <p class="text-3xl font-mono font-bold text-blue-600"><%= @upload.download_id %></p>
+    </div>
+
+    <!-- 파일 정보 -->
+    <div class="grid grid-cols-2 gap-4 mb-6">
+      <div class="bg-blue-50 rounded-lg p-4">
+        <p class="text-sm text-blue-600 mb-1">파일 개수</p>
+        <p class="text-2xl font-bold"><%= @upload.file_count %>개</p>
+      </div>
+      <div class="bg-green-50 rounded-lg p-4">
+        <p class="text-sm text-green-600 mb-1">전체 용량</p>
+        <p class="text-2xl font-bold"><%= number_to_human_size(@upload.total_size) %></p>
+      </div>
+    </div>
+
+    <!-- 만료 정보 -->
+    <div class="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+      <p class="text-sm text-yellow-800 mb-1">⏰ 만료 시간</p>
+      <p class="text-lg font-medium"><%= @upload.expires_at.strftime('%Y-%m-%d %H:%M:%S') %></p>
+      <p class="text-sm text-yellow-700 mt-1">
+        ⏳ 남은 시간: <span class="font-medium"><%= distance_of_time_in_words(@upload.time_remaining.seconds) %></span>
+      </p>
+    </div>
+
+    <!-- 파일 목록 -->
+    <div class="mb-6">
+      <h3 class="text-sm font-medium mb-3 text-gray-700">📁 파일 목록</h3>
+      <div class="bg-gray-50 rounded-lg p-4 max-h-60 overflow-y-auto">
+        <ul class="space-y-2">
+          <% @upload.files.each do |file| %>
+            <li class="flex justify-between items-center text-sm">
+              <span class="text-gray-700">📄 <%= file.filename %></span>
+              <span class="text-gray-500"><%= number_to_human_size(file.byte_size) %></span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 다운로드 버튼 -->
+    <%= link_to download_file_path(@upload.download_id),
+        class: "block w-full bg-blue-600 text-white text-center px-6 py-4 rounded-lg hover:bg-blue-700 font-medium text-lg transition" do %>
+      ⬇️ ZIP 다운로드
+    <% end %>
+  </div>
+
+  <!-- 안내사항 -->
+  <div class="bg-gray-100 border border-gray-300 rounded-lg p-4 text-center">
+    <p class="text-sm text-gray-600">
+      이 파일은 만료 시간이 지나면 자동으로 삭제됩니다.
+    </p>
+  </div>
 </div>

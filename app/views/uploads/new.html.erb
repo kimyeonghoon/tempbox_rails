@@ -1,34 +1,82 @@
-<div class="container mx-auto px-4 py-8">
-  <h1 class="text-3xl font-bold mb-6">파일 업로드</h1>
+<div class="container mx-auto px-4 py-8 max-w-2xl">
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold mb-2">파일 업로드</h1>
+    <p class="text-gray-600">임시로 파일을 공유하세요</p>
+  </div>
 
-  <% if flash[:alert] %>
-    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-      <%= flash[:alert] %>
-    </div>
-  <% end %>
+  <div class="bg-white shadow-lg rounded-lg p-8">
+    <%= form_with model: @upload, url: uploads_path, local: true, multipart: true, class: "space-y-6" do |f| %>
+      <!-- 파일 선택 -->
+      <div>
+        <label class="block text-sm font-medium mb-2">파일 선택</label>
+        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition">
+          <%= file_field_tag 'upload[files][]', multiple: true,
+              class: "block w-full text-sm text-gray-500
+                file:mr-4 file:py-2 file:px-4
+                file:rounded file:border-0
+                file:text-sm file:font-semibold
+                file:bg-blue-50 file:text-blue-700
+                hover:file:bg-blue-100",
+              id: "file-input" %>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">
+          최대 20개 파일, 개별 100MB, 전체 500MB
+        </p>
+      </div>
 
-  <%= form_with model: @upload, url: uploads_path, local: true, multipart: true, class: "space-y-4" do |f| %>
-    <div>
-      <label class="block text-sm font-medium mb-2">파일 선택 (최대 20개, 개별 100MB, 전체 500MB)</label>
-      <%= file_field_tag 'upload[files][]', multiple: true, class: "block w-full" %>
-    </div>
+      <!-- 파일 목록 (JavaScript로 채움) -->
+      <div id="file-list" class="hidden">
+        <h3 class="text-sm font-medium mb-2">선택된 파일</h3>
+        <ul id="files" class="space-y-1 text-sm text-gray-600"></ul>
+      </div>
 
-    <div>
-      <label class="block text-sm font-medium mb-2">보관 기간</label>
-      <%= f.select :expires_in,
-          options_for_select([
-            ['1시간', 1],
-            ['3시간', 3],
-            ['6시간', 6],
-            ['12시간', 12],
-            ['24시간', 24]
-          ], 1),
-          {},
-          class: "block w-full border rounded px-3 py-2" %>
-    </div>
+      <!-- 보관 기간 -->
+      <div>
+        <label class="block text-sm font-medium mb-2">보관 기간</label>
+        <%= f.select :expires_in,
+            options_for_select([
+              ['1시간', 1],
+              ['3시간', 3],
+              ['6시간', 6],
+              ['12시간', 12],
+              ['24시간', 24]
+            ], 1),
+            {},
+            class: "block w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      </div>
 
-    <div>
-      <%= f.submit "업로드", class: "bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600" %>
-    </div>
-  <% end %>
+      <!-- 업로드 버튼 -->
+      <div>
+        <%= f.submit "업로드", class: "w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium transition" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- 안내사항 -->
+  <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+    <h3 class="font-medium text-blue-900 mb-2">📌 안내사항</h3>
+    <ul class="text-sm text-blue-800 space-y-1">
+      <li>• 업로드된 파일은 선택한 시간이 지나면 자동으로 삭제됩니다</li>
+      <li>• 다운로드 링크를 안전하게 보관하세요</li>
+      <li>• 중요한 파일은 별도로 백업하세요</li>
+    </ul>
+  </div>
 </div>
+
+<script>
+  // 파일 선택 시 목록 표시
+  document.getElementById('file-input').addEventListener('change', function(e) {
+    const files = Array.from(e.target.files);
+    const fileList = document.getElementById('file-list');
+    const filesUl = document.getElementById('files');
+
+    if (files.length > 0) {
+      fileList.classList.remove('hidden');
+      filesUl.innerHTML = files.map(file =>
+        `<li>📄 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</li>`
+      ).join('');
+    } else {
+      fileList.classList.add('hidden');
+    }
+  });
+</script>

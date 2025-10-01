@@ -1,11 +1,18 @@
-<div class="container mx-auto px-4 py-8 text-center">
-  <h1 class="text-3xl font-bold mb-6 text-red-600">파일이 만료되었습니다</h1>
-
-  <div class="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded mb-6 inline-block">
-    <p class="text-lg">이 파일은 보관 기간이 지나 삭제되었습니다.</p>
+<div class="container mx-auto px-4 py-8 max-w-md text-center">
+  <div class="mb-8">
+    <div class="text-6xl mb-4">⏰</div>
+    <h1 class="text-3xl font-bold mb-2 text-red-600">파일이 만료되었습니다</h1>
+    <p class="text-gray-600">이 파일은 보관 기간이 지나 삭제되었습니다</p>
   </div>
 
-  <div>
-    <%= link_to "새 파일 업로드", root_path, class: "bg-blue-500 text-white px-6 py-3 rounded hover:bg-blue-600 inline-block" %>
+  <div class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+    <p class="text-sm text-red-800">
+      TempBox의 모든 파일은 설정된 보관 기간이 지나면<br>
+      자동으로 삭제되어 복구할 수 없습니다.
+    </p>
   </div>
+
+  <%= link_to root_path, class: "inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 font-medium transition" do %>
+    🏠 홈으로 돌아가기
+  <% end %>
 </div>
